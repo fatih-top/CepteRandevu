@@ -1,0 +1,59 @@
+main route: /api/v1
+
+** hata olan tüm yerlerde {message:"hata mesajı"} olarak dönülecek
+** POST-PUT requestlerinde dönülen {message} işlemin başarılı olduğunu belirtecek 
+** (id hariç) yazılan POST işlemlerinde id backend'de objenin içine eklenecek ve database kayıt edilecek
+
+POST /auth/login 
+{email,password} -> {id,accountType}
+
+POST /auth/register 
+business.ts-customer.ts içindeki her şey (id dışında) -> {message}
+
+POST /auth/reset-password
+{email} -> {message}
+
+GET /customers/:id
+yok -> customer
+
+PUT /customers/:id 
+customer.ts içindeki her şey -> {message}
+
+GET /customers/:id/favorites // kullanıcının favorilerinin bilgileri dönülecek
+yok -> businesses[]
+
+POST /customers/:id/favorites/:id
+yok -> {message}
+
+DELETE /customers/:id/favorites/:id
+yok -> {message}
+
+GET /businesses
+yok -> businesses[]
+
+GET /businesses/:id
+yok -> business
+
+PUT /businesses/:id
+business.ts içindeki her şey -> {message}
+
+GET /businesses/categories
+yok -> string[]
+
+GET /appointments/customers/:id // appointments'lerden customer == :id olanlar
+yok -> appointment[]
+
+GET /appointments/businesses/:id // appointments'lerden business == :id olanlar
+yok -> appointment[]
+
+POST /appointments/
+appointment.ts içindeki her şey (id hariç) -> {message}
+
+GET /notifications/customers/:id // notifications'lardan customer == :id olanlar
+yok -> notifications[]
+
+GET /comments/businesses/:id  // comments'lerden customer == :id olanlar
+yok -> comment[]
+
+POST /comments/businesses
+comment.ts içindeki her şey (id hariç) -> {message}
